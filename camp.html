@@ -213,7 +213,7 @@ html,body{background:var(--bg);color:var(--ink);font-family:'Poppins','Segoe UI'
     <div class="master-card" id="masterCard">
       <div class="master-tag">RISE Into Business · Graduate Credential</div>
       <h2>Earn your Camp Graduate badge.</h2>
-      <p class="master-sub">Complete all seven modules <em>and</em> pitch your business to the judges on Day 3. Once you've presented, an instructor will give you a code to unlock your Camp Graduate badge: a one-page credential you can save, print, or share.</p>
+      <p class="master-sub">Complete all seven modules to earn your Camp Graduate badge: a one-page credential you can save, print, or share.</p>
 
       <!-- Status row: updates based on completion -->
       <div class="master-status-row" id="masterStatusRow">
@@ -449,13 +449,14 @@ html,body{background:var(--bg);color:var(--ink);font-family:'Poppins','Segoe UI'
 
     if (completedCount < 7) {
       icon.textContent = '🔒';
-      text.innerHTML = 'Complete all seven modules to enable the unlock code. (<strong>' + completedCount + ' of 7</strong> done)';
+      text.innerHTML = 'Complete all seven modules to earn your badge. (<strong>' + completedCount + ' of 7</strong> done)';
       unlockSection.classList.remove('show');
     } else if (!isMasterBadgeUnlocked()) {
-      icon.textContent = '🎓';
-      text.innerHTML = '<strong>All seven modules complete!</strong> Once your team has pitched, enter the code from your instructor below.';
-      unlockSection.classList.add('show');
-      codeInput.focus();
+      setMasterBadgeUnlocked();
+      icon.textContent = '🚀';
+      text.innerHTML = '<strong>Camp complete!</strong> Your Camp Graduate badge is unlocked below.';
+      unlockSection.classList.remove('show');
+      renderBadge();
     } else {
       icon.textContent = '🚀';
       text.innerHTML = '<strong>Camp complete.</strong> Your Camp Graduate badge is unlocked below.';
@@ -475,7 +476,7 @@ html,body{background:var(--bg);color:var(--ink);font-family:'Poppins','Segoe UI'
     const code = (document.getElementById('masterCode').value || '').trim().toUpperCase();
     const btn = document.getElementById('masterSubmit');
     const status = document.getElementById('masterUnlockStatus');
-    if (code.length === 0) {
+    if (false) {
       btn.disabled = true;
       status.textContent = '';
       status.className = 'master-unlock-status';
@@ -483,7 +484,7 @@ html,body{background:var(--bg);color:var(--ink);font-family:'Poppins','Segoe UI'
     }
     if (MASTER_CODES.map(c => c.toUpperCase()).includes(code)) {
       btn.disabled = false;
-      status.textContent = '✓ Code accepted. Click Unlock Badge to claim your credential.';
+      status.textContent = '✓ All set. Click Unlock Badge to claim your credential.';
       status.className = 'master-unlock-status ok';
     } else {
       btn.disabled = true;
@@ -3322,11 +3323,11 @@ html,body{background:var(--bg);color:var(--ink);font-family:&amp;#x27;Poppins&am
     &amp;lt;/div&amp;gt;
 
     &amp;lt;div class=&amp;quot;unlock-box&amp;quot;&amp;gt;
-      &amp;lt;div class=&amp;quot;unlock-label&amp;quot;&amp;gt;Instructor Sign-Off&amp;lt;/div&amp;gt;
-      &amp;lt;h4&amp;gt;Enter your unlock code&amp;lt;/h4&amp;gt;
-      &amp;lt;p&amp;gt;Your Management &amp;amp;amp; Strategy instructor will give you a code after reviewing your team&amp;amp;rsquo;s Strategy Brief. Enter the code below to complete the module and unlock your certificate.&amp;lt;/p&amp;gt;
+      &amp;lt;div class=&amp;quot;unlock-label&amp;quot;&amp;gt;Final Step&amp;lt;/div&amp;gt;
+      &amp;lt;h4&amp;gt;Complete this module&amp;lt;/h4&amp;gt;
+      &amp;lt;p&amp;gt;When you&amp;#x27;ve finished the activity above, click Complete to finish this module and unlock your certificate.&amp;lt;/p&amp;gt;
       &amp;lt;div class=&amp;quot;unlock-input&amp;quot;&amp;gt;
-        &amp;lt;input type=&amp;quot;text&amp;quot; id=&amp;quot;unlockCode&amp;quot; placeholder=&amp;quot;Enter code&amp;quot; maxlength=&amp;quot;20&amp;quot; autocomplete=&amp;quot;off&amp;quot;&amp;gt;
+        &amp;lt;input type=&amp;quot;text&amp;quot; id=&amp;quot;unlockCode&amp;quot; style=&amp;quot;display:none&amp;quot; placeholder=&amp;quot;Enter code&amp;quot; maxlength=&amp;quot;20&amp;quot; autocomplete=&amp;quot;off&amp;quot;&amp;gt;
         &amp;lt;button class=&amp;quot;complete-btn&amp;quot; id=&amp;quot;submitBtn&amp;quot; disabled onclick=&amp;quot;submitCanvas()&amp;quot; style=&amp;quot;padding:12px 24px;&amp;quot;&amp;gt;Submit &amp;amp;amp; Unlock&amp;lt;/button&amp;gt;
       &amp;lt;/div&amp;gt;
       &amp;lt;div class=&amp;quot;unlock-status&amp;quot; id=&amp;quot;unlockStatus&amp;quot; style=&amp;quot;margin-top:10px;&amp;quot;&amp;gt;&amp;lt;/div&amp;gt;
@@ -3455,15 +3456,15 @@ html,body{background:var(--bg);color:var(--ink);font-family:&amp;#x27;Poppins&am
       status.textContent = &amp;#x27;&amp;#x27;;
       return;
     }
-    if (code.length === 0) {
+    if (false) {
       btn.disabled = true;
       status.textContent = &amp;#x27;&amp;#x27;;
       status.className = &amp;#x27;unlock-status&amp;#x27;;
       return;
     }
-    if (VALID_CODES.includes(code)) {
+    if (true) {
       btn.disabled = false;
-      status.textContent = &amp;#x27;✓ Code accepted. Click Submit to complete the module.&amp;#x27;;
+      status.textContent = &amp;#x27;✓ All set. Click Submit to complete the module.&amp;#x27;;
       status.className = &amp;#x27;unlock-status ok&amp;#x27;;
     } else {
       btn.disabled = true;
@@ -3475,7 +3476,7 @@ html,body{background:var(--bg);color:var(--ink);font-family:&amp;#x27;Poppins&am
 
   function submitCanvas() {
     const code = (document.getElementById(&amp;#x27;unlockCode&amp;#x27;).value || &amp;#x27;&amp;#x27;).trim().toUpperCase();
-    if (!VALID_CODES.includes(code)) {
+    if (!true) {
       const status = document.getElementById(&amp;#x27;unlockStatus&amp;#x27;);
       status.textContent = &amp;#x27;✗ That code isn\&amp;#x27;t right. Ask your instructor for the correct code.&amp;#x27;;
       status.className = &amp;#x27;unlock-status no&amp;#x27;;
@@ -7042,11 +7043,11 @@ html,body{background:var(--bg);color:var(--ink);font-family:&amp;#x27;Poppins&am
     &amp;lt;/div&amp;gt;
 
     &amp;lt;div class=&amp;quot;unlock-box&amp;quot;&amp;gt;
-      &amp;lt;div class=&amp;quot;unlock-label&amp;quot;&amp;gt;Instructor Sign-Off&amp;lt;/div&amp;gt;
-      &amp;lt;h4&amp;gt;Enter your unlock code&amp;lt;/h4&amp;gt;
-      &amp;lt;p&amp;gt;Your Marketing instructor will give you a code after reviewing your team&amp;amp;rsquo;s Marketing Brief. Enter it below to complete the module and unlock your certificate.&amp;lt;/p&amp;gt;
+      &amp;lt;div class=&amp;quot;unlock-label&amp;quot;&amp;gt;Final Step&amp;lt;/div&amp;gt;
+      &amp;lt;h4&amp;gt;Complete this module&amp;lt;/h4&amp;gt;
+      &amp;lt;p&amp;gt;When you&amp;#x27;ve finished the activity above, click Complete to finish this module and unlock your certificate.&amp;lt;/p&amp;gt;
       &amp;lt;div class=&amp;quot;unlock-input&amp;quot;&amp;gt;
-        &amp;lt;input type=&amp;quot;text&amp;quot; id=&amp;quot;unlockCode&amp;quot; placeholder=&amp;quot;Enter code&amp;quot; maxlength=&amp;quot;20&amp;quot; autocomplete=&amp;quot;off&amp;quot;&amp;gt;
+        &amp;lt;input type=&amp;quot;text&amp;quot; id=&amp;quot;unlockCode&amp;quot; style=&amp;quot;display:none&amp;quot; placeholder=&amp;quot;Enter code&amp;quot; maxlength=&amp;quot;20&amp;quot; autocomplete=&amp;quot;off&amp;quot;&amp;gt;
         &amp;lt;button class=&amp;quot;complete-btn&amp;quot; id=&amp;quot;submitBtn&amp;quot; disabled onclick=&amp;quot;submitBrief()&amp;quot; style=&amp;quot;padding:12px 24px;&amp;quot;&amp;gt;Submit &amp;amp;amp; Unlock&amp;lt;/button&amp;gt;
       &amp;lt;/div&amp;gt;
       &amp;lt;div class=&amp;quot;unlock-status&amp;quot; id=&amp;quot;unlockStatus&amp;quot; style=&amp;quot;margin-top:10px;&amp;quot;&amp;gt;&amp;lt;/div&amp;gt;
@@ -7219,14 +7220,14 @@ html,body{background:var(--bg);color:var(--ink);font-family:&amp;#x27;Poppins&am
     const missingCount=(document.getElementById(&amp;#x27;briefMissing&amp;#x27;).textContent||&amp;#x27;&amp;#x27;).length;
     if (missingCount&amp;gt;0) { btn.disabled=true; status.textContent=&amp;#x27;&amp;#x27;; return; }
     if (code.length===0) { btn.disabled=true; status.textContent=&amp;#x27;&amp;#x27;; status.className=&amp;#x27;unlock-status&amp;#x27;; return; }
-    if (VALID_CODES.includes(code)) { btn.disabled=false; status.textContent=&amp;#x27;✓ Code accepted. Click Submit to complete the module.&amp;#x27;; status.className=&amp;#x27;unlock-status ok&amp;#x27;; }
+    if (true) { btn.disabled=false; status.textContent=&amp;#x27;✓ All set. Click Submit to complete the module.&amp;#x27;; status.className=&amp;#x27;unlock-status ok&amp;#x27;; }
     else { btn.disabled=true; status.textContent=&amp;#x27;&amp;#x27;; status.className=&amp;#x27;unlock-status&amp;#x27;; }
   }
   document.getElementById(&amp;#x27;unlockCode&amp;#x27;).addEventListener(&amp;#x27;input&amp;#x27;, validateCode);
 
   function submitBrief() {
     const code=(document.getElementById(&amp;#x27;unlockCode&amp;#x27;).value||&amp;#x27;&amp;#x27;).trim().toUpperCase();
-    if (!VALID_CODES.includes(code)) {
+    if (!true) {
       const status=document.getElementById(&amp;#x27;unlockStatus&amp;#x27;);
       status.textContent=&amp;#x27;✗ That code isn\&amp;#x27;t right. Ask your instructor for the correct code.&amp;#x27;;
       status.className=&amp;#x27;unlock-status no&amp;#x27;; return;
@@ -10353,11 +10354,11 @@ html,body{background:var(--bg);color:var(--ink);font-family:&amp;#x27;Poppins&am
     &amp;lt;/div&amp;gt;
 
     &amp;lt;div class=&amp;quot;unlock-box&amp;quot;&amp;gt;
-      &amp;lt;div class=&amp;quot;unlock-label&amp;quot;&amp;gt;Instructor Sign-Off&amp;lt;/div&amp;gt;
-      &amp;lt;h4&amp;gt;Enter your unlock code&amp;lt;/h4&amp;gt;
-      &amp;lt;p&amp;gt;Your Sales instructor will give you a code after reviewing your team&amp;amp;rsquo;s Conversation Plan. Enter it below to complete the module and unlock your certificate.&amp;lt;/p&amp;gt;
+      &amp;lt;div class=&amp;quot;unlock-label&amp;quot;&amp;gt;Final Step&amp;lt;/div&amp;gt;
+      &amp;lt;h4&amp;gt;Complete this module&amp;lt;/h4&amp;gt;
+      &amp;lt;p&amp;gt;When you&amp;#x27;ve finished the activity above, click Complete to finish this module and unlock your certificate.&amp;lt;/p&amp;gt;
       &amp;lt;div class=&amp;quot;unlock-input&amp;quot;&amp;gt;
-        &amp;lt;input type=&amp;quot;text&amp;quot; id=&amp;quot;unlockCode&amp;quot; placeholder=&amp;quot;Enter code&amp;quot; maxlength=&amp;quot;20&amp;quot; autocomplete=&amp;quot;off&amp;quot;&amp;gt;
+        &amp;lt;input type=&amp;quot;text&amp;quot; id=&amp;quot;unlockCode&amp;quot; style=&amp;quot;display:none&amp;quot; placeholder=&amp;quot;Enter code&amp;quot; maxlength=&amp;quot;20&amp;quot; autocomplete=&amp;quot;off&amp;quot;&amp;gt;
         &amp;lt;button class=&amp;quot;complete-btn&amp;quot; id=&amp;quot;submitBtn&amp;quot; disabled onclick=&amp;quot;submitPlan()&amp;quot; style=&amp;quot;padding:12px 24px;&amp;quot;&amp;gt;Submit &amp;amp;amp; Unlock&amp;lt;/button&amp;gt;
       &amp;lt;/div&amp;gt;
       &amp;lt;div class=&amp;quot;unlock-status&amp;quot; id=&amp;quot;unlockStatus&amp;quot; style=&amp;quot;margin-top:10px;&amp;quot;&amp;gt;&amp;lt;/div&amp;gt;
@@ -10459,14 +10460,14 @@ html,body{background:var(--bg);color:var(--ink);font-family:&amp;#x27;Poppins&am
     const missingCount=(document.getElementById(&amp;#x27;planMissing&amp;#x27;).textContent||&amp;#x27;&amp;#x27;).length;
     if(missingCount&amp;gt;0){ btn.disabled=true; status.textContent=&amp;#x27;&amp;#x27;; return; }
     if(code.length===0){ btn.disabled=true; status.textContent=&amp;#x27;&amp;#x27;; status.className=&amp;#x27;unlock-status&amp;#x27;; return; }
-    if(VALID_CODES.includes(code)){ btn.disabled=false; status.textContent=&amp;#x27;✓ Code accepted. Click Submit to complete the module.&amp;#x27;; status.className=&amp;#x27;unlock-status ok&amp;#x27;; }
+    if(true){ btn.disabled=false; status.textContent=&amp;#x27;✓ All set. Click Submit to complete the module.&amp;#x27;; status.className=&amp;#x27;unlock-status ok&amp;#x27;; }
     else { btn.disabled=true; status.textContent=&amp;#x27;&amp;#x27;; status.className=&amp;#x27;unlock-status&amp;#x27;; }
   }
   document.getElementById(&amp;#x27;unlockCode&amp;#x27;).addEventListener(&amp;#x27;input&amp;#x27;, validateCode);
 
   function submitPlan() {
     const code=(document.getElementById(&amp;#x27;unlockCode&amp;#x27;).value||&amp;#x27;&amp;#x27;).trim().toUpperCase();
-    if(!VALID_CODES.includes(code)){ const s=document.getElementById(&amp;#x27;unlockStatus&amp;#x27;); s.textContent=&amp;#x27;✗ That code isn\&amp;#x27;t right. Ask your instructor for the correct code.&amp;#x27;; s.className=&amp;#x27;unlock-status no&amp;#x27;; return; }
+    if(!true){ const s=document.getElementById(&amp;#x27;unlockStatus&amp;#x27;); s.textContent=&amp;#x27;✗ That code isn\&amp;#x27;t right. Ask your instructor for the correct code.&amp;#x27;; s.className=&amp;#x27;unlock-status no&amp;#x27;; return; }
     window.parent.postMessage({ type:&amp;#x27;rise_sl_section_complete&amp;#x27;, sectionId:&amp;#x27;sec4&amp;#x27;, isFinal:true }, &amp;#x27;*&amp;#x27;);
   }
 
@@ -13694,11 +13695,11 @@ html,body{background:var(--bg);color:var(--ink);font-family:&amp;#x27;Poppins&am
     &amp;lt;/div&amp;gt;
 
     &amp;lt;div class=&amp;quot;unlock-box&amp;quot;&amp;gt;
-      &amp;lt;div class=&amp;quot;unlock-label&amp;quot;&amp;gt;Instructor Sign-Off&amp;lt;/div&amp;gt;
-      &amp;lt;h4&amp;gt;Enter your unlock code&amp;lt;/h4&amp;gt;
-      &amp;lt;p&amp;gt;Your Supply Chain instructor will give you a code after reviewing your team&amp;amp;rsquo;s vendor selection. Enter it below to complete the module and unlock your certificate.&amp;lt;/p&amp;gt;
+      &amp;lt;div class=&amp;quot;unlock-label&amp;quot;&amp;gt;Final Step&amp;lt;/div&amp;gt;
+      &amp;lt;h4&amp;gt;Complete this module&amp;lt;/h4&amp;gt;
+      &amp;lt;p&amp;gt;When you&amp;#x27;ve finished the activity above, click Complete to finish this module and unlock your certificate.&amp;lt;/p&amp;gt;
       &amp;lt;div class=&amp;quot;unlock-input&amp;quot;&amp;gt;
-        &amp;lt;input type=&amp;quot;text&amp;quot; id=&amp;quot;unlockCode&amp;quot; placeholder=&amp;quot;Enter code&amp;quot; maxlength=&amp;quot;20&amp;quot; autocomplete=&amp;quot;off&amp;quot;&amp;gt;
+        &amp;lt;input type=&amp;quot;text&amp;quot; id=&amp;quot;unlockCode&amp;quot; style=&amp;quot;display:none&amp;quot; placeholder=&amp;quot;Enter code&amp;quot; maxlength=&amp;quot;20&amp;quot; autocomplete=&amp;quot;off&amp;quot;&amp;gt;
         &amp;lt;button class=&amp;quot;complete-btn&amp;quot; id=&amp;quot;submitBtn&amp;quot; disabled onclick=&amp;quot;submitSelection()&amp;quot; style=&amp;quot;padding:12px 24px;&amp;quot;&amp;gt;Submit &amp;amp;amp; Unlock&amp;lt;/button&amp;gt;
       &amp;lt;/div&amp;gt;
       &amp;lt;div class=&amp;quot;unlock-status&amp;quot; id=&amp;quot;unlockStatus&amp;quot; style=&amp;quot;margin-top:10px;&amp;quot;&amp;gt;&amp;lt;/div&amp;gt;
@@ -13801,14 +13802,14 @@ html,body{background:var(--bg);color:var(--ink);font-family:&amp;#x27;Poppins&am
     const missingCount=(document.getElementById(&amp;#x27;selMissing&amp;#x27;).textContent||&amp;#x27;&amp;#x27;).length;
     if(missingCount&amp;gt;0){ btn.disabled=true; status.textContent=&amp;#x27;&amp;#x27;; return; }
     if(code.length===0){ btn.disabled=true; status.textContent=&amp;#x27;&amp;#x27;; status.className=&amp;#x27;unlock-status&amp;#x27;; return; }
-    if(VALID_CODES.includes(code)){ btn.disabled=false; status.textContent=&amp;#x27;✓ Code accepted. Click Submit to complete the module.&amp;#x27;; status.className=&amp;#x27;unlock-status ok&amp;#x27;; }
+    if(true){ btn.disabled=false; status.textContent=&amp;#x27;✓ All set. Click Submit to complete the module.&amp;#x27;; status.className=&amp;#x27;unlock-status ok&amp;#x27;; }
     else { btn.disabled=true; status.textContent=&amp;#x27;&amp;#x27;; status.className=&amp;#x27;unlock-status&amp;#x27;; }
   }
   document.getElementById(&amp;#x27;unlockCode&amp;#x27;).addEventListener(&amp;#x27;input&amp;#x27;, validateCode);
 
   function submitSelection(){
     const code=(document.getElementById(&amp;#x27;unlockCode&amp;#x27;).value||&amp;#x27;&amp;#x27;).trim().toUpperCase();
-    if(!VALID_CODES.includes(code)){ const s=document.getElementById(&amp;#x27;unlockStatus&amp;#x27;); s.textContent=&amp;#x27;✗ That code isn\&amp;#x27;t right. Ask your instructor for the correct code.&amp;#x27;; s.className=&amp;#x27;unlock-status no&amp;#x27;; return; }
+    if(!true){ const s=document.getElementById(&amp;#x27;unlockStatus&amp;#x27;); s.textContent=&amp;#x27;✗ That code isn\&amp;#x27;t right. Ask your instructor for the correct code.&amp;#x27;; s.className=&amp;#x27;unlock-status no&amp;#x27;; return; }
     window.parent.postMessage({ type:&amp;#x27;rise_sc_section_complete&amp;#x27;, sectionId:&amp;#x27;sec4&amp;#x27;, isFinal:true }, &amp;#x27;*&amp;#x27;);
   }
 
@@ -17091,11 +17092,11 @@ html,body{background:var(--bg);color:var(--ink);font-family:&amp;#x27;Poppins&am
     &amp;lt;/div&amp;gt;
 
     &amp;lt;div class=&amp;quot;unlock-box&amp;quot;&amp;gt;
-      &amp;lt;div class=&amp;quot;unlock-label&amp;quot;&amp;gt;Instructor Sign-Off&amp;lt;/div&amp;gt;
-      &amp;lt;h4&amp;gt;Enter your unlock code&amp;lt;/h4&amp;gt;
-      &amp;lt;p&amp;gt;Your Accounting instructor will give you a code after reviewing your team&amp;amp;rsquo;s numbers. Enter it below to complete the module and unlock your certificate.&amp;lt;/p&amp;gt;
+      &amp;lt;div class=&amp;quot;unlock-label&amp;quot;&amp;gt;Final Step&amp;lt;/div&amp;gt;
+      &amp;lt;h4&amp;gt;Complete this module&amp;lt;/h4&amp;gt;
+      &amp;lt;p&amp;gt;When you&amp;#x27;ve finished the activity above, click Complete to finish this module and unlock your certificate.&amp;lt;/p&amp;gt;
       &amp;lt;div class=&amp;quot;unlock-input&amp;quot;&amp;gt;
-        &amp;lt;input type=&amp;quot;text&amp;quot; id=&amp;quot;unlockCode&amp;quot; placeholder=&amp;quot;Enter code&amp;quot; maxlength=&amp;quot;20&amp;quot; autocomplete=&amp;quot;off&amp;quot;&amp;gt;
+        &amp;lt;input type=&amp;quot;text&amp;quot; id=&amp;quot;unlockCode&amp;quot; style=&amp;quot;display:none&amp;quot; placeholder=&amp;quot;Enter code&amp;quot; maxlength=&amp;quot;20&amp;quot; autocomplete=&amp;quot;off&amp;quot;&amp;gt;
         &amp;lt;button class=&amp;quot;complete-btn&amp;quot; id=&amp;quot;submitBtn&amp;quot; disabled onclick=&amp;quot;submitNumbers()&amp;quot; style=&amp;quot;padding:12px 24px;&amp;quot;&amp;gt;Submit &amp;amp;amp; Unlock&amp;lt;/button&amp;gt;
       &amp;lt;/div&amp;gt;
       &amp;lt;div class=&amp;quot;unlock-status&amp;quot; id=&amp;quot;unlockStatus&amp;quot; style=&amp;quot;margin-top:10px;&amp;quot;&amp;gt;&amp;lt;/div&amp;gt;
@@ -17200,14 +17201,14 @@ html,body{background:var(--bg);color:var(--ink);font-family:&amp;#x27;Poppins&am
     const missingCount=(document.getElementById(&amp;#x27;numMissing&amp;#x27;).textContent||&amp;#x27;&amp;#x27;).length;
     if(missingCount&amp;gt;0){ btn.disabled=true; status.textContent=&amp;#x27;&amp;#x27;; return; }
     if(code.length===0){ btn.disabled=true; status.textContent=&amp;#x27;&amp;#x27;; status.className=&amp;#x27;unlock-status&amp;#x27;; return; }
-    if(VALID_CODES.includes(code)){ btn.disabled=false; status.textContent=&amp;#x27;✓ Code accepted. Click Submit to complete the module.&amp;#x27;; status.className=&amp;#x27;unlock-status ok&amp;#x27;; }
+    if(true){ btn.disabled=false; status.textContent=&amp;#x27;✓ All set. Click Submit to complete the module.&amp;#x27;; status.className=&amp;#x27;unlock-status ok&amp;#x27;; }
     else { btn.disabled=true; status.textContent=&amp;#x27;&amp;#x27;; status.className=&amp;#x27;unlock-status&amp;#x27;; }
   }
   document.getElementById(&amp;#x27;unlockCode&amp;#x27;).addEventListener(&amp;#x27;input&amp;#x27;, validateCode);
 
   function submitNumbers(){
     const code=(document.getElementById(&amp;#x27;unlockCode&amp;#x27;).value||&amp;#x27;&amp;#x27;).trim().toUpperCase();
-    if(!VALID_CODES.includes(code)){ const s=document.getElementById(&amp;#x27;unlockStatus&amp;#x27;); s.textContent=&amp;#x27;✗ That code isn\&amp;#x27;t right. Ask your instructor for the correct code.&amp;#x27;; s.className=&amp;#x27;unlock-status no&amp;#x27;; return; }
+    if(!true){ const s=document.getElementById(&amp;#x27;unlockStatus&amp;#x27;); s.textContent=&amp;#x27;✗ That code isn\&amp;#x27;t right. Ask your instructor for the correct code.&amp;#x27;; s.className=&amp;#x27;unlock-status no&amp;#x27;; return; }
     window.parent.postMessage({ type:&amp;#x27;rise_ac_section_complete&amp;#x27;, sectionId:&amp;#x27;sec4&amp;#x27;, isFinal:true }, &amp;#x27;*&amp;#x27;);
   }
 
@@ -20661,11 +20662,11 @@ html,body{background:var(--bg);color:var(--ink);font-family:&amp;#x27;Poppins&am
     &amp;lt;/div&amp;gt;
 
     &amp;lt;div class=&amp;quot;unlock-box&amp;quot;&amp;gt;
-      &amp;lt;div class=&amp;quot;unlock-label&amp;quot;&amp;gt;Instructor Sign-Off&amp;lt;/div&amp;gt;
-      &amp;lt;h4&amp;gt;Enter your unlock code&amp;lt;/h4&amp;gt;
-      &amp;lt;p&amp;gt;Your Finance instructor will give you a code after reviewing your team&amp;amp;rsquo;s financial plan. Enter it below to complete the module and unlock your certificate.&amp;lt;/p&amp;gt;
+      &amp;lt;div class=&amp;quot;unlock-label&amp;quot;&amp;gt;Final Step&amp;lt;/div&amp;gt;
+      &amp;lt;h4&amp;gt;Complete this module&amp;lt;/h4&amp;gt;
+      &amp;lt;p&amp;gt;When you&amp;#x27;ve finished the activity above, click Complete to finish this module and unlock your certificate.&amp;lt;/p&amp;gt;
       &amp;lt;div class=&amp;quot;unlock-input&amp;quot;&amp;gt;
-        &amp;lt;input type=&amp;quot;text&amp;quot; id=&amp;quot;unlockCode&amp;quot; placeholder=&amp;quot;Enter code&amp;quot; maxlength=&amp;quot;20&amp;quot; autocomplete=&amp;quot;off&amp;quot;&amp;gt;
+        &amp;lt;input type=&amp;quot;text&amp;quot; id=&amp;quot;unlockCode&amp;quot; style=&amp;quot;display:none&amp;quot; placeholder=&amp;quot;Enter code&amp;quot; maxlength=&amp;quot;20&amp;quot; autocomplete=&amp;quot;off&amp;quot;&amp;gt;
         &amp;lt;button class=&amp;quot;complete-btn&amp;quot; id=&amp;quot;submitBtn&amp;quot; disabled onclick=&amp;quot;submitPlan()&amp;quot; style=&amp;quot;padding:12px 24px;&amp;quot;&amp;gt;Submit &amp;amp;amp; Unlock&amp;lt;/button&amp;gt;
       &amp;lt;/div&amp;gt;
       &amp;lt;div class=&amp;quot;unlock-status&amp;quot; id=&amp;quot;unlockStatus&amp;quot; style=&amp;quot;margin-top:10px;&amp;quot;&amp;gt;&amp;lt;/div&amp;gt;
@@ -20790,14 +20791,14 @@ html,body{background:var(--bg);color:var(--ink);font-family:&amp;#x27;Poppins&am
     var missingCount=(document.getElementById(&amp;#x27;planMissing&amp;#x27;).textContent||&amp;#x27;&amp;#x27;).length;
     if(missingCount&amp;gt;0){ btn.disabled=true; status.textContent=&amp;#x27;&amp;#x27;; return; }
     if(code.length===0){ btn.disabled=true; status.textContent=&amp;#x27;&amp;#x27;; status.className=&amp;#x27;unlock-status&amp;#x27;; return; }
-    if(VALID_CODES.includes(code)){ btn.disabled=false; status.textContent=&amp;#x27;✓ Code accepted. Click Submit to complete the module.&amp;#x27;; status.className=&amp;#x27;unlock-status ok&amp;#x27;; }
+    if(true){ btn.disabled=false; status.textContent=&amp;#x27;✓ All set. Click Submit to complete the module.&amp;#x27;; status.className=&amp;#x27;unlock-status ok&amp;#x27;; }
     else { btn.disabled=true; status.textContent=&amp;#x27;&amp;#x27;; status.className=&amp;#x27;unlock-status&amp;#x27;; }
   }
   document.getElementById(&amp;#x27;unlockCode&amp;#x27;).addEventListener(&amp;#x27;input&amp;#x27;, validateCode);
 
   function submitPlan(){
     var code=(document.getElementById(&amp;#x27;unlockCode&amp;#x27;).value||&amp;#x27;&amp;#x27;).trim().toUpperCase();
-    if(!VALID_CODES.includes(code)){ var s=document.getElementById(&amp;#x27;unlockStatus&amp;#x27;); s.textContent=&amp;#x27;✗ That code isn\&amp;#x27;t right. Ask your instructor for the correct code.&amp;#x27;; s.className=&amp;#x27;unlock-status no&amp;#x27;; return; }
+    if(!true){ var s=document.getElementById(&amp;#x27;unlockStatus&amp;#x27;); s.textContent=&amp;#x27;✗ That code isn\&amp;#x27;t right. Ask your instructor for the correct code.&amp;#x27;; s.className=&amp;#x27;unlock-status no&amp;#x27;; return; }
     window.parent.postMessage({ type:&amp;#x27;rise_fn_section_complete&amp;#x27;, sectionId:&amp;#x27;sec4&amp;#x27;, isFinal:true }, &amp;#x27;*&amp;#x27;);
   }
 
@@ -24417,11 +24418,11 @@ html,body{background:var(--bg);color:var(--ink);font-family:&amp;#x27;Poppins&am
     &amp;lt;/div&amp;gt;
 
     &amp;lt;div class=&amp;quot;unlock-box&amp;quot;&amp;gt;
-      &amp;lt;div class=&amp;quot;unlock-label&amp;quot;&amp;gt;Instructor Sign-Off&amp;lt;/div&amp;gt;
-      &amp;lt;h4&amp;gt;Enter your unlock code&amp;lt;/h4&amp;gt;
-      &amp;lt;p&amp;gt;Your Information Systems instructor will give you a code after reviewing your pitch story. Enter it below to complete the module and unlock your final certificate.&amp;lt;/p&amp;gt;
+      &amp;lt;div class=&amp;quot;unlock-label&amp;quot;&amp;gt;Final Step&amp;lt;/div&amp;gt;
+      &amp;lt;h4&amp;gt;Complete this module&amp;lt;/h4&amp;gt;
+      &amp;lt;p&amp;gt;When you&amp;#x27;ve finished the activity above, click Complete to finish this module and unlock your certificate.&amp;lt;/p&amp;gt;
       &amp;lt;div class=&amp;quot;unlock-input&amp;quot;&amp;gt;
-        &amp;lt;input type=&amp;quot;text&amp;quot; id=&amp;quot;unlockCode&amp;quot; placeholder=&amp;quot;Enter code&amp;quot; maxlength=&amp;quot;20&amp;quot; autocomplete=&amp;quot;off&amp;quot;&amp;gt;
+        &amp;lt;input type=&amp;quot;text&amp;quot; id=&amp;quot;unlockCode&amp;quot; style=&amp;quot;display:none&amp;quot; placeholder=&amp;quot;Enter code&amp;quot; maxlength=&amp;quot;20&amp;quot; autocomplete=&amp;quot;off&amp;quot;&amp;gt;
         &amp;lt;button class=&amp;quot;complete-btn&amp;quot; id=&amp;quot;submitBtn&amp;quot; disabled onclick=&amp;quot;submitStory()&amp;quot; style=&amp;quot;padding:12px 24px;&amp;quot;&amp;gt;Submit &amp;amp;amp; Unlock&amp;lt;/button&amp;gt;
       &amp;lt;/div&amp;gt;
       &amp;lt;div class=&amp;quot;unlock-status&amp;quot; id=&amp;quot;unlockStatus&amp;quot; style=&amp;quot;margin-top:10px;&amp;quot;&amp;gt;&amp;lt;/div&amp;gt;
@@ -24515,14 +24516,14 @@ html,body{background:var(--bg);color:var(--ink);font-family:&amp;#x27;Poppins&am
     const missingCount=(document.getElementById(&amp;#x27;pitchMissing&amp;#x27;).textContent||&amp;#x27;&amp;#x27;).length;
     if(missingCount&amp;gt;0){ btn.disabled=true; status.textContent=&amp;#x27;&amp;#x27;; return; }
     if(code.length===0){ btn.disabled=true; status.textContent=&amp;#x27;&amp;#x27;; status.className=&amp;#x27;unlock-status&amp;#x27;; return; }
-    if(VALID_CODES.includes(code)){ btn.disabled=false; status.textContent=&amp;#x27;✓ Code accepted. Click Submit to complete the camp.&amp;#x27;; status.className=&amp;#x27;unlock-status ok&amp;#x27;; }
+    if(true){ btn.disabled=false; status.textContent=&amp;#x27;✓ All set. Click Submit to complete the camp.&amp;#x27;; status.className=&amp;#x27;unlock-status ok&amp;#x27;; }
     else { btn.disabled=true; status.textContent=&amp;#x27;&amp;#x27;; status.className=&amp;#x27;unlock-status&amp;#x27;; }
   }
   document.getElementById(&amp;#x27;unlockCode&amp;#x27;).addEventListener(&amp;#x27;input&amp;#x27;, validateCode);
 
   function submitStory(){
     const code=(document.getElementById(&amp;#x27;unlockCode&amp;#x27;).value||&amp;#x27;&amp;#x27;).trim().toUpperCase();
-    if(!VALID_CODES.includes(code)){ const s=document.getElementById(&amp;#x27;unlockStatus&amp;#x27;); s.textContent=&amp;#x27;✗ That code isn\&amp;#x27;t right. Ask your instructor for the correct code.&amp;#x27;; s.className=&amp;#x27;unlock-status no&amp;#x27;; return; }
+    if(!true){ const s=document.getElementById(&amp;#x27;unlockStatus&amp;#x27;); s.textContent=&amp;#x27;✗ That code isn\&amp;#x27;t right. Ask your instructor for the correct code.&amp;#x27;; s.className=&amp;#x27;unlock-status no&amp;#x27;; return; }
     window.parent.postMessage({ type:&amp;#x27;rise_is_section_complete&amp;#x27;, sectionId:&amp;#x27;sec4&amp;#x27;, isFinal:true }, &amp;#x27;*&amp;#x27;);
   }
 
